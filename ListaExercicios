@@ -1,0 +1,254 @@
+package com.mycompany.listaexercicios;
+
+import java.util.Scanner;
+
+public class ListaExercicios {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int opcao;
+
+        do {
+            System.out.println("\n===== MENU DE EXERCÍCIOS =====");
+            System.out.println("1 - Par ou Ímpar");
+            System.out.println("2 - Maior de dois");
+            System.out.println("3 - Calculadora");
+            System.out.println("4 - Validação de nota");
+            System.out.println("5 - Maior e menor (até 0)");
+            System.out.println("6 - Simulador de caixa");
+            System.out.println("7 - Desconto por categoria");
+            System.out.println("8 - Contagem de valores");
+            System.out.println("9 - Soma de 1 até N");
+            System.out.println("10 - Contagem regressiva");
+            System.out.println("0 - Sair");
+
+            opcao = sc.nextInt();
+
+            switch (opcao) {
+
+                case 1:
+                    int num;
+                    System.out.print("Digite um número: ");
+                    num = sc.nextInt();
+                    if (num % 2 == 0)
+                        System.out.println("PAR");
+                    else
+                        System.out.println("ÍMPAR");
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 2:
+                    int a, b;
+                    System.out.print("Digite dois números: ");
+                    a = sc.nextInt();
+                    b = sc.nextInt();
+
+                    if (a > b)
+                        System.out.println("Maior: " + a);
+                    else if (b > a)
+                        System.out.println("Maior: " + b);
+                    else
+                        System.out.println("Iguais");
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 3:
+                    int op;
+                    double n1, n2;
+
+                    System.out.println("1- Somar\n2- Subtrair\n3- Multiplicar\n4- Dividir");
+                    op = sc.nextInt();
+
+                    System.out.print("Digite dois números: ");
+                    n1 = sc.nextDouble();
+                    n2 = sc.nextDouble();
+
+                    switch (op) {
+                        case 1:
+                            System.out.println("Resultado: " + (n1 + n2));
+                            break;
+                        case 2:
+                            System.out.println("Resultado: " + (n1 - n2));
+                            break;
+                        case 3:
+                            System.out.println("Resultado: " + (n1 * n2));
+                            break;
+                        case 4:
+                            if (n2 == 0)
+                                System.out.println("Erro: divisão por zero!");
+                            else
+                                System.out.println("Resultado: " + (n1 / n2));
+                            break;
+                        default:
+                            System.out.println("Opção inválida");
+                    }
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 4:
+                    double nota;
+                    do {
+                        System.out.print("Digite uma nota (0 a 100): ");
+                        nota = sc.nextDouble();
+                    } while (nota < 0 || nota > 100);
+                    System.out.println("Nota válida: " + nota);
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 5:
+                    int valor, maior = Integer.MIN_VALUE, menor = Integer.MAX_VALUE;
+
+                    do {
+                        System.out.print("Digite um número (0 para sair): ");
+                        valor = sc.nextInt();
+
+                        if (valor != 0) {
+                            if (valor > maior) maior = valor;
+                            if (valor < menor) menor = valor;
+                        }
+
+                    } while (valor != 0);
+
+                    System.out.println("Maior: " + maior);
+                    System.out.println("Menor: " + menor);
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 6:
+                    double saldo = 1000;
+                    int escolha;
+
+                    do {
+                        System.out.println("\n1- Depositar\n2- Sacar\n3- Ver saldo\n4- Sair");
+                        escolha = sc.nextInt();
+
+                        switch (escolha) {
+                            case 1:
+                                double dep;
+                                System.out.print("Valor depósito: ");
+                                dep = sc.nextDouble();
+                                if (dep > 0)
+                                    saldo += dep;
+                                else
+                                    System.out.println("Valor inválido");
+                                break;
+
+                            case 2:
+                                double saque;
+                                System.out.print("Valor saque: ");
+                                saque = sc.nextDouble();
+                                if (saque > 0 && saque <= saldo)
+                                    saldo -= saque;
+                                else
+                                    System.out.println("Saque inválido");
+                                break;
+
+                            case 3:
+                                System.out.println("Saldo: " + saldo);
+                                break;
+                        }
+
+                    } while (escolha != 4);
+
+                    System.out.println("Saldo final: " + saldo);
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 7:
+                    double valorCompra, desconto = 0;
+                    int categoria;
+
+                    System.out.print("Valor da compra: ");
+                    valorCompra = sc.nextDouble();
+
+                    System.out.print("Categoria (1,2,3): ");
+                    categoria = sc.nextInt();
+
+                    if (categoria == 1)
+                        desconto = 0.05;
+                    else if (categoria == 2)
+                        desconto = 0.10;
+                    else if (categoria == 3)
+                        desconto = 0.15;
+                    else {
+                        System.out.println("Categoria inválida");
+                        break;
+                    }
+
+                    double valorDesconto = valorCompra * desconto;
+                    double valorFinal = valorCompra - valorDesconto;
+
+                    System.out.println("Desconto: " + valorDesconto);
+                    System.out.println("Final: " + valorFinal);
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 8:
+                    int positivos = 0, negativos = 0, zeros = 0;
+
+                    for (int i = 1; i <= 10; i++) {
+                        int x;
+                        System.out.print("Digite número: ");
+                        x = sc.nextInt();
+
+                        if (x > 0) positivos++;
+                        else if (x < 0) negativos++;
+                        else zeros++;
+                    }
+
+                    System.out.println("Positivos: " + positivos);
+                    System.out.println("Negativos: " + negativos);
+                    System.out.println("Zeros: " + zeros);
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 9:
+                    int N, soma = 0;
+
+                    System.out.print("Digite N: ");
+                    N = sc.nextInt();
+
+                    for (int i = 1; i <= N; i++) {
+                        soma += i;
+                    }
+
+                    System.out.println("Soma: " + soma);
+                    sc.nextLine();
+                    sc.nextLine();
+                    break;
+
+                case 10:
+                    int n, somaTotal = 0;
+
+                    System.out.print("Digite N: ");
+                    n = sc.nextInt();
+
+                    for (int i = n; i >= 1; i--) {
+                        System.out.print(i + " ");
+                        somaTotal += i;
+                    }
+
+                    System.out.println("\nSoma = " + somaTotal);
+                    break;
+
+                case 0:
+                    System.out.println("Saindo...");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+
+        } while (opcao != 0);
+
+        sc.close();
+    }
+}
